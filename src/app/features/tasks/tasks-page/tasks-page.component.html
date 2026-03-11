@@ -1,0 +1,35 @@
+<div class="tasks-container">
+  <h2>Task Dashboard</h2>
+
+  <div class="loading" *ngIf="loading()">
+    Loading tasks...
+  </div>
+
+
+  <app-task-form
+    [task]="selectedTask"
+    (saved)="refresh(); selectedTask = null">
+  </app-task-form>
+
+  <div class="task-list" *ngIf="tasks$ | async as data">
+    <div
+      class="task-card"
+      *ngFor="let task of data.items; trackBy: trackById">
+
+      <div class="task-header">
+        <h3>{{ task.title }}</h3>
+        <span class="priority" [ngClass]="task.priority">
+          {{ task.priority }}
+        </span>
+      </div>
+
+      <p>Status: {{ task.status }}</p>
+
+      <button (click)="editTask(task)">Edit</button>
+
+      <button (click)="deleteTask(task._id)">
+        Delete
+      </button>
+    </div>
+  </div>
+</div>

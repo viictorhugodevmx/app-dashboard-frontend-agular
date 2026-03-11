@@ -1,0 +1,33 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="task-form">
+
+  <input
+    type="text"
+    placeholder="Título"
+    formControlName="title"
+  />
+
+  <div class="error" *ngIf="form.controls.title.invalid && form.controls.title.touched">
+    Título mínimo 3 caracteres
+  </div>
+
+  <select formControlName="status">
+    <option value="todo">Todo</option>
+    <option value="doing">Doing</option>
+    <option value="done">Done</option>
+  </select>
+
+  <select formControlName="priority">
+    <option value="low">Low</option>
+    <option value="medium">Medium</option>
+    <option value="high">High</option>
+  </select>
+
+  <input type="date" formControlName="dueDate" />
+
+  <button type="submit" [disabled]="form.invalid">
+    {{ task ? 'Actualizar' : 'Crear' }}
+  </button>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+</form>
